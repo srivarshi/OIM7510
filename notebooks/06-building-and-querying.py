@@ -100,7 +100,7 @@ def _(mo, pl, requests):
         town_rows = pl.DataFrame(_records).select(town_columns)
 
     county_rows.shape, town_rows.shape
-    return
+    return county_rows, town_rows
 
 
 @app.cell(hide_code=True)
@@ -130,12 +130,14 @@ def _(mo):
 
 
 @app.cell
-def _(duckdb, mo):
+def _(county_rows, duckdb, mo, town_rows):
     _file = mo.notebook_dir().parent / "data" / "ma-towns.duckdb"
     _file.parent.mkdir(exist_ok=True)
     _file.unlink(missing_ok=True)
 
     with duckdb.connect(_file) as _con:
+        _con.register("county_rows_df", county_rows)
+        _con.register("town_rows_df", town_rows)
         _con.execute("""
             CREATE TABLE counties (
                 name                      VARCHAR PRIMARY KEY,
@@ -158,9 +160,9 @@ def _(duckdb, mo):
         _con.execute("""
             INSERT INTO counties
             SELECT name, fips_code, towns, population, founded_year, government_abolished_year
-            FROM county_rows
+            FROM county_rows_df
         """)
-        _con.execute("INSERT INTO towns SELECT * FROM town_rows")
+        _con.execute("INSERT INTO towns SELECT * FROM town_rows_df")
         _con.execute("""
             CREATE VIEW high_bill_towns_by_county AS
                 SELECT county, count(*) AS towns
@@ -230,6 +232,26 @@ def _(mo):
     return
 
 
+@app.cell
+def _(database, duckdb):
+    with duckdb.connect(database) as _con:
+        _con.execute("""
+            CREATE TABLE town_bills (
+                town                   VARCHAR,
+                fiscal_year            INTEGER,
+                avg_single_family_bill DOUBLE,
+                PRIMARY KEY (town, fiscal_year),
+                FOREIGN KEY (town) REFERENCES towns(name)
+            )
+        """)
+        _con.execute("INSERT INTO town_bills VALUES ('Wellesley', 2023, 18087)")
+        _con.execute("INSERT INTO town_bills VALUES ('Wellesley', 2022, 17654)")
+
+    ask_bills = duckdb.connect(database, read_only=True).sql("SELECT * FROM town_bills").pl()
+    ask_bills
+    return
+
+
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
@@ -266,6 +288,36 @@ def _(mo):
     return
 
 
+@app.cell
+def _(database, duckdb):
+    # 1. Duplicate name - a town called Wellesley already exists
+    try:
+        with duckdb.connect(database) as _con:
+            _con.execute("INSERT INTO towns VALUES ('Wellesley', 'Norfolk', 30000, 50000, 5000)")
+        duplicate_msg = "accepted"
+    except duckdb.ConstraintException as _e:
+        duplicate_msg = str(_e).splitlines()[0]
+
+    # 2. Population of zero - violates CHECK (population > 0)
+    try:
+        with duckdb.connect(database) as _con:
+            _con.execute("INSERT INTO towns VALUES ('Zeroville', 'Norfolk', 0, 50000, 5000)")
+        zero_pop_msg = "accepted"
+    except duckdb.ConstraintException as _e:
+        zero_pop_msg = str(_e).splitlines()[0]
+
+    # 3. County that does not exist - violates the foreign key to counties
+    try:
+        with duckdb.connect(database) as _con:
+            _con.execute("INSERT INTO towns VALUES ('Nowhere', 'Atlantis', 10000, 50000, 5000)")
+        fk_msg = "accepted"
+    except duckdb.ConstraintException as _e:
+        fk_msg = str(_e).splitlines()[0]
+
+    duplicate_msg, zero_pop_msg, fk_msg
+    return
+
+
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
@@ -298,6 +350,18 @@ def _(mo):
     *Check yourself: Brookline, Newton, Cambridge, Somerville, Quincy.*
 
     **Going further.** Ask the same question of `counties` and `towns` together: which county is each of those five in, and what share of its county's people does each hold? That needs both tables at once, which the topic slides call a join.
+    """)
+    return
+
+
+@app.cell
+def _(ask):
+    ask("""
+        SELECT name, population, average_single_family_bill_dollars
+        FROM towns
+        WHERE population > 50000
+        ORDER BY average_single_family_bill_dollars DESC
+        LIMIT 5
     """)
     return
 
