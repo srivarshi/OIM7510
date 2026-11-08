@@ -1,0 +1,16 @@
+id,name,client_name,category,budget,start_date,status
+1,SmartChat for Retail,Meridian Retail Co.,LLM app,95000,2022-06-01,done
+2,Invoice Extractor,Summit Financial,LLM app,75000,2022-09-01,done
+3,Internal HR Chatbot,,internal tool,30000,2023-01-01,done
+4,Customer Churn Pipeline,Bluewater Analytics,data pipeline,60000,2023-03-01,done
+5,Contract Reviewer,Nexus Legal Group,LLM app,110000,2023-06-01,active
+6,Sales Forecasting Pipeline,Apex Commerce,data pipeline,80000,2023-09-01,active
+7,Knowledge Base Builder,Crestview University,LLM app,90000,2024-01-01,active
+8,Data Quality Monitor,,internal tool,25000,2024-02-01,active
+9,Medical Records Summarizer,PineCrest Health,LLM app,150000,2024-03-01,active
+10,Logistics ETL Pipeline,Harbor Shipping Ltd.,data pipeline,70000,2024-04-01,active
+11,AI Code Review Tool,,internal tool,20000,2024-05-01,active
+12,Sentiment Dashboard,Vantage Media Group,data pipeline,55000,2024-06-01,active
+13,Resume Screener,TalentBridge Inc.,LLM app,65000,2024-07-01,planned
+14,Real-Time Fraud Detector,Keystone Credit Union,data pipeline,85000,2024-08-01,planned
+15,Internal Analytics Platform,,internal tool,40000,2024-09-01,paused

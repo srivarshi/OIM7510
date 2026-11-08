@@ -1,0 +1,26 @@
+id,first_name,last_name,email,title,start_date,manager_id
+1,Alex,Chen,alex.chen@babsonailabs.com,CEO & Co-Founder,2022-01-15,
+2,Sam,Rivera,sam.rivera@babsonailabs.com,CTO & Co-Founder,2022-01-15,
+3,Jordan,Patel,jordan.patel@babsonailabs.com,Director of Engineering,2022-03-07,1
+4,Taylor,Kim,taylor.kim@babsonailabs.com,Head of AI Research,2022-04-01,2
+5,Morgan,Okonkwo,morgan.okonkwo@babsonailabs.com,Director of Product,2022-05-02,1
+6,Casey,Reyes,casey.reyes@babsonailabs.com,Engineering Manager,2022-06-01,2
+7,Riley,Nakamura,riley.nakamura@babsonailabs.com,Engineering Manager,2022-07-11,2
+8,Drew,Singh,drew.singh@babsonailabs.com,ML Engineer,2022-09-01,4
+9,Avery,Kowalski,avery.kowalski@babsonailabs.com,ML Engineer,2022-10-03,4
+10,Quinn,Osei,quinn.osei@babsonailabs.com,Software Engineer,2022-11-07,6
+11,Blake,Fernandez,blake.fernandez@babsonailabs.com,Software Engineer,2023-01-09,7
+12,Jamie,Leung,jamie.leung@babsonailabs.com,Data Engineer,2023-01-16,6
+13,Reese,Mbeki,reese.mbeki@babsonailabs.com,Senior Software Engineer,2023-02-06,3
+14,Skylar,Johansson,skylar.johansson@babsonailabs.com,Data Scientist,2023-03-20,4
+15,Peyton,Desai,peyton.desai@babsonailabs.com,ML Engineer,2023-05-01,7
+16,Dakota,Nguyen,dakota.nguyen@babsonailabs.com,DevOps Engineer,2023-06-12,7
+17,Hayden,Okafor,hayden.okafor@babsonailabs.com,Software Engineer,2023-07-03,7
+18,Emery,Martinez,emery.martinez@babsonailabs.com,Data Engineer,2023-08-14,6
+19,Rowan,Tanaka,rowan.tanaka@babsonailabs.com,Senior Software Engineer,2023-09-04,3
+20,Sage,Brennan,sage.brennan@babsonailabs.com,Business Analyst,2023-10-02,5
+21,Finley,Molina,finley.molina@babsonailabs.com,UX Designer,2023-11-06,5
+22,Harper,Park,harper.park@babsonailabs.com,Product Manager,2024-01-08,5
+23,Logan,Sharma,logan.sharma@babsonailabs.com,ML Engineer,2024-02-05,4
+24,Kendall,Walsh,kendall.walsh@babsonailabs.com,Data Scientist,2024-04-01,4
+25,Addison,Huang,addison.huang@babsonailabs.com,Software Engineer,2024-05-13,6
