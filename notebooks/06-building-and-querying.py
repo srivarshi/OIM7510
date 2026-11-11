@@ -388,6 +388,15 @@ def _(ask):
     return
 
 
+@app.cell
+def _(ask):
+    ask("""SELECT name, county
+    FROM towns
+    GROUP BY NAME
+    """)
+    return
+
+
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""

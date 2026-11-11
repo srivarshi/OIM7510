@@ -196,3 +196,4 @@ __marimo__/
 .DS_Store
 __marimo__/
 *.duckdb*
+.env
