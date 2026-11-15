@@ -5,8 +5,8 @@
 #     "duckdb",
 #     "polars",
 #     "pyarrow",
-#     "requests",
-#     "pymssql==2.4.5",
+#     "requests==2.34.2",
+#     "pymssql==2.4.6",
 #     "python-dotenv",
 # ]
 # ///
@@ -15,7 +15,7 @@
 
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.24.2"
 app = marimo.App(width="medium", sql_output="polars")
 
 
@@ -157,7 +157,6 @@ def _(ask, towns_database):
         FROM towns AS t
         JOIN counties AS c ON t.county = c.name
         ORDER BY t.population DESC
-        LIMIT 5
     """)
     return
 
@@ -212,6 +211,39 @@ def _(mo):
     3. In the same markdown cell, explain why Nantucket's share is exactly 100.
 
     **Going further.** For each county, find the town with the largest share of its people.
+    """)
+    return
+
+
+@app.cell
+def _(ask, towns_database):
+    # A1: Count rows of the join (same as number of rows in towns)
+    ask(towns_database, """
+        SELECT count(*) AS rows
+        FROM towns AS t
+        JOIN counties AS c ON t.county = c.name
+    """)
+    return
+
+
+@app.cell
+def _(ask, towns_database):
+    # A2: Each town's share of its county's population, five largest
+    ask(towns_database, """
+        SELECT t.name, t.county,
+               round(t.population * 100.0 / c.population, 1) AS share_of_county_pct
+        FROM towns AS t
+        JOIN counties AS c ON t.county = c.name
+        ORDER BY share_of_county_pct DESC
+        LIMIT 5
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The join returns 351 rows — the same as `towns` — because every town names exactly one county in `counties`, so each town row matches exactly one county row. Nantucket's share is exactly 100 because Nantucket County contains only one town, Nantucket, so the town's population equals the county's population.
     """)
     return
 
@@ -273,6 +305,19 @@ def _(mo):
     *Check yourself: four territories, Columbia, Bentonville, Dallas and Austin.*
 
     **Going further.** List the employees with the number of territories each covers, and check that the counts add up to the rows of `employee_territories`. Then find the same four territories with `WHERE NOT EXISTS (...)`.
+    """)
+    return
+
+
+@app.cell
+def _(ask, northwind_database):
+    # B: Territories that nobody covers
+    ask(northwind_database, """
+        SELECT t.TerritoryID, t.TerritoryDescription
+        FROM territories t
+        LEFT JOIN employee_territories et ON et.TerritoryID = t.TerritoryID
+        WHERE et.EmployeeID IS NULL
+        ORDER BY t.TerritoryDescription
     """)
     return
 
@@ -378,6 +423,20 @@ def _(mo):
     return
 
 
+@app.cell
+def _(ask, northwind_database):
+    # C: Total freight per shipping country, largest first
+    ask(northwind_database, """
+        SELECT ShipCountry,
+               count(*)                    AS orders,
+               round(sum(Freight), 2)      AS total_freight
+        FROM orders
+        GROUP BY ShipCountry
+        ORDER BY total_freight DESC
+    """)
+    return
+
+
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
@@ -394,6 +453,23 @@ def _(mo):
     *Check yourself: Beverages first, with about 13,375,939, and all eight, added before rounding, give 63,856,337.63.*
 
     **Going further.** Compute revenue by category for each year, and find the category that grew the most.
+    """)
+    return
+
+
+@app.cell
+def _(ask, northwind_database):
+    # D: Revenue by category for USA orders (needs 4 tables)
+    ask(northwind_database, """
+        SELECT cat.CategoryName,
+               round(sum(od.UnitPrice * od.Quantity * (1 - od.Discount)), 2) AS revenue
+        FROM order_details od
+        JOIN products  p   ON p.ProductID   = od.ProductID
+        JOIN categories cat ON cat.CategoryID = p.CategoryID
+        JOIN orders    o   ON o.OrderID     = od.OrderID
+        WHERE o.ShipCountry = 'USA'
+        GROUP BY cat.CategoryID, cat.CategoryName
+        ORDER BY revenue DESC
     """)
     return
 
@@ -443,7 +519,7 @@ def _(mo, os, pl):
             return pl.DataFrame(_cursor.fetchall(), schema=_columns, orient="row")
 
     ask_server("SELECT TOP 5 SalesOrderID, OrderDate, Freight FROM Sales.SalesOrderHeader ORDER BY SalesOrderID")
-    return (ask_server,)
+    return
 
 
 @app.cell(hide_code=True)
@@ -466,6 +542,63 @@ def _(mo):
     3. Find the customers in `Sales.Customer` who never placed an order, and the products in `Production.Product` that never sold. *Check yourself: 701 customers and 238 products.*
 
     **Going further.** Answer one question of your own about AdventureWorks that needs three tables, and check it against a total you can get from one of them.
+    """)
+    return
+
+
+@app.cell
+def _(ask_server):
+    # E1: Row counts of header, detail, and their join
+    ask_server("""
+        SELECT
+            (SELECT COUNT(*) FROM Sales.SalesOrderHeader)  AS header_rows,
+            (SELECT COUNT(*) FROM Sales.SalesOrderDetail)  AS detail_rows,
+            (SELECT COUNT(*)
+             FROM Sales.SalesOrderHeader h
+             JOIN Sales.SalesOrderDetail d
+               ON d.SalesOrderID = h.SalesOrderID)         AS joined_rows
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The join has the same number of rows as `SalesOrderDetail` (121,317) because every detail line belongs to exactly one order, so each detail row matches exactly one header row — nothing is duplicated or dropped.
+    """)
+    return
+
+
+@app.cell
+def _(ask_server):
+    # E2: Total freight before and after the join
+    ask_server("""
+        SELECT
+            (SELECT SUM(Freight)
+             FROM Sales.SalesOrderHeader)                       AS freight_header_only,
+            (SELECT SUM(h.Freight)
+             FROM Sales.SalesOrderHeader h
+             JOIN Sales.SalesOrderDetail d
+               ON d.SalesOrderID = h.SalesOrderID)             AS freight_after_join
+    """)
+    return
+
+
+@app.cell
+def _(ask_server):
+    # E3: Customers with no orders, products that never sold
+    ask_server("""
+        SELECT
+            (SELECT COUNT(*)
+             FROM Sales.Customer c
+             LEFT JOIN Sales.SalesOrderHeader h
+               ON h.CustomerID = c.CustomerID
+             WHERE h.SalesOrderID IS NULL)      AS customers_no_orders,
+            (SELECT COUNT(*)
+             FROM Production.Product p
+             LEFT JOIN Sales.SalesOrderDetail d
+               ON d.ProductID = p.ProductID
+             WHERE d.SalesOrderDetailID IS NULL) AS products_never_sold
     """)
     return
 
@@ -542,6 +675,23 @@ def _(mo):
     **In the project:** like scenario A's question 4 and scenario C's question 3.
 
     **Going further.** The products whose revenue is above the average of their own category.
+    """)
+    return
+
+
+@app.cell
+def _(ask, northwind_database):
+    ask(northwind_database, """
+        SELECT
+            s.CompanyName,
+            count(*)                              AS total_orders,
+            round(avg(o.Freight), 2)              AS avg_freight,
+            rank() OVER (ORDER BY count(*) DESC)              AS orders_rank,
+            rank() OVER (ORDER BY avg(o.Freight) DESC)        AS freight_rank
+        FROM orders o
+        JOIN shippers s ON s.ShipperID = o.ShipVia
+        GROUP BY s.ShipperID, s.CompanyName
+        ORDER BY total_orders DESC
     """)
     return
 
