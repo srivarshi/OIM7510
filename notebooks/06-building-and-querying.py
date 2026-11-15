@@ -5,7 +5,7 @@
 #     "duckdb",
 #     "polars",
 #     "pyarrow",
-#     "requests",
+#     "requests==2.34.2",
 # ]
 # ///
 """Building and querying a database.
@@ -432,6 +432,60 @@ def _(mo):
     return
 
 
+@app.cell
+def _(ask):
+    # D1: Count towns per county and compare to the towns column in counties
+    ask("""
+        SELECT t.county, count(*) AS town_count, c.towns AS counties_column
+        FROM towns t
+        JOIN counties c ON c.name = t.county
+        GROUP BY t.county, c.towns
+        ORDER BY town_count DESC
+    """)
+    return
+
+
+@app.cell
+def _(ask):
+    # D2: Sum all town counts — must equal the number of rows in towns
+    ask("""
+        SELECT sum(town_count) AS total
+        FROM (
+            SELECT count(*) AS town_count
+            FROM towns
+            GROUP BY county
+        )
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The sum equals 351, which is the number of rows in `towns`, because every town belongs to exactly one county. When we count towns per county and add those counts up, each town is counted once — in its own county — so the total has to match the total number of towns.
+    """)
+    return
+
+
+@app.cell
+def _(ask):
+    # D3: Total population per county and share living in towns with bill > $10,000
+    ask("""
+        SELECT
+            county,
+            sum(population) AS total_population,
+            round(
+                sum(CASE WHEN average_single_family_bill_dollars > 10000
+                         THEN population ELSE 0 END) * 100.0
+                / sum(population), 1
+            ) AS pct_in_high_bill_towns
+        FROM towns
+        GROUP BY county
+        ORDER BY county
+    """)
+    return
+
+
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
@@ -490,6 +544,27 @@ def _(mo):
     2. For each country, the number of orders and the total of `Freight`, the most freight first. *Check yourself: USA with 2,328 orders and 573,251 in freight, then Germany with 2,193 and 537,189.75, then France with 1,778 and 442,055.75.*
 
     **Going further.** Rank the countries by freight per order instead, and see which countries move.
+    """)
+    return
+
+
+@app.cell
+def _(ask, orders_file):
+    # E1: How many different countries did Northwind ship to?
+    ask(f"SELECT count(DISTINCT ShipCountry) AS countries FROM '{orders_file}'")
+    return
+
+
+@app.cell
+def _(ask, orders_file):
+    # E2: Orders and total freight per country, most freight first
+    ask(f"""
+        SELECT ShipCountry,
+               count(*)           AS orders,
+               sum(Freight)       AS total_freight
+        FROM '{orders_file}'
+        GROUP BY ShipCountry
+        ORDER BY total_freight DESC
     """)
     return
 
