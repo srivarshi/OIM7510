@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srivarshi · Babson College</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8f9fa;
+      color: #212529;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      max-width: 680px;
+      width: 100%;
+      padding: 3rem 2.5rem;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6c63ff 0%, #3ecf8e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .subtitle { color: #6c757d; font-size: 1rem; margin-bottom: 2rem; }
+
+    .section-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6c757d;
+      margin-bottom: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    p { line-height: 1.65; color: #495057; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      background: #f1f3f5;
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.85rem;
+      color: #343a40;
+    }
+
+    .projects { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .project-card {
+      border: 1px solid #e9ecef;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+
+    .project-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .project-card p { font-size: 0.875rem; color: #6c757d; }
+
+    .links { display: flex; gap: 1rem; margin-top: 2rem; }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #212529;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+    .link-btn:hover { background: #343a40; }
+    .link-btn.outline {
+      background: transparent;
+      color: #212529;
+      border: 1.5px solid #dee2e6;
+    }
+    .link-btn.outline:hover { background: #f8f9fa; }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #adb5bd;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="avatar">S</div>
+
+  <h1>Srivarshi</h1>
+  <p class="subtitle">Student at Babson College · OIM7510 · Class of 2026</p>
+
+  <div class="section-title">About</div>
+  <p>
+    I'm a student at Babson College studying business analytics and information
+    management. I'm interested in how data and AI can help organizations make
+    better decisions.
+  </p>
+
+  <div class="section-title">Skills</div>
+  <div class="tags">
+    <span class="tag">Python</span>
+    <span class="tag">SQL</span>
+    <span class="tag">DuckDB</span>
+    <span class="tag">Marimo</span>
+    <span class="tag">Data Analysis</span>
+    <span class="tag">GitHub</span>
+    <span class="tag">Polars</span>
+  </div>
+
+  <div class="section-title">Coursework Projects</div>
+  <div class="projects">
+    <div class="project-card">
+      <h3>BabsonAI Labs Database</h3>
+      <p>Designed and built a relational database with DuckDB for a fictional AI consulting firm — 5 tables, 8 business queries, and a full ERD.</p>
+    </div>
+    <div class="project-card">
+      <h3>Northwind Analytics</h3>
+      <p>Queried the Northwind and AdventureWorks databases using SQL joins, CTEs, and window functions to answer real business questions.</p>
+    </div>
+    <div class="project-card">
+      <h3>Massachusetts Town Data</h3>
+      <p>Explored population and utility data for 351 Massachusetts towns using DuckDB and Marimo reactive notebooks.</p>
+    </div>
+  </div>
+
+  <div class="links">
+    <a class="link-btn" href="https://github.com/srivarshi" target="_blank">
+      GitHub
+    </a>
+    <a class="link-btn outline" href="https://github.com/srivarshi/OIM7510" target="_blank">
+      OIM7510 Repo
+    </a>
+  </div>
+</div>
+
+<footer>Built with HTML · Hosted on GitHub Pages</footer>
+
+</body>
+</html>
