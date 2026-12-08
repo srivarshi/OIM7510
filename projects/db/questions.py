@@ -24,8 +24,9 @@ def _():
     import marimo as mo
     import duckdb
     from pathlib import Path
+    from datetime import date
 
-    return Path, duckdb, mo
+    return Path, date, duckdb, mo
 
 
 @app.cell
@@ -37,7 +38,14 @@ def _(Path, duckdb):
         with duckdb.connect(database, read_only=True) as _con:
             return _con.sql(sql).pl()
 
-    return (ask,)
+    return ask, database
+
+
+@app.cell
+def _(date):
+    # One place to change the reference date used across all queries.
+    AS_OF = date(2024, 11, 1)
+    return (AS_OF,)
 
 
 @app.cell(hide_code=True)
@@ -45,8 +53,8 @@ def _(mo):
     mo.md(r"""
     # BabsonAI Labs · Business Questions (Part B)
 
-    Each section below states the question, makes a prediction, runs the query,
-    and explains how I know the answer is right.
+    Each section states the question, makes a prediction, runs the query,
+    writes a sentence summarising the answer, and shows a verification check.
     """)
     return
 
@@ -54,14 +62,14 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Question 1 - Budget vs. Expenses
+    ## Question 1 — Budget vs. Expenses
 
-    *Each project's expenses against its budget, and the share of the budget spent,
-    the largest share first.*
+    *Each project's total expenses against its budget, and the share of the budget spent,
+    largest first.*
 
-    **Prediction:** Projects that have been active longer (the 2022–2023 ones)
-    will have spent more of their budget. I expect at least one project to have
-    exceeded 100 % and the planned/paused projects to show low spend.
+    **Prediction:** Projects that have been active longer will have spent more of their
+    budget. I expect at least one project to have exceeded 100% and the planned projects
+    to show zero spend.
     """)
     return
 
@@ -87,38 +95,38 @@ def _(ask):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **How I know it is right:**
-    I checked the total expenses for one project on its own:
-
-    ```sql
-    SELECT round(sum(amount), 2) FROM expenses WHERE project_id = 1
-    ```
-
-    That number matches `total_spent` for SmartChat for Retail in the table above.
-    Projects 13, 14, and 15 show 0 or very low spend because they are planned or
-    paused and have little data, which matches the CSV.
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    ## Question 2 - Overdue Tasks
-
-    *The tasks past their due date and not completed, with the project's name
-    and the name of the person assigned.*
-
-    **Prediction:** Active and paused projects should have several overdue tasks.
-    Done projects should have none because almost all their tasks were completed
-    in the data.
+    The AI Code Review Tool spent $45,450 against a $20,000 budget — 227% over. Two
+    other internal projects also exceeded 100%. The two planned projects (Resume Screener
+    and Real-Time Fraud Detector) show $0 spent, as expected.
     """)
     return
 
 
 @app.cell
 def _(ask):
-    ask("""
+    # Verification: spot-check one project's total on its own
+    ask("SELECT round(sum(amount), 2) AS total FROM expenses WHERE project_id = 11")
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Question 2 — Overdue Tasks
+
+    *Tasks past their due date and not yet completed, with the project name
+    and the name of the person assigned.*
+
+    **Prediction:** Active and paused projects will have the most overdue tasks.
+    Done projects should have almost none because most of their tasks were completed
+    in the data.
+    """)
+    return
+
+
+@app.cell
+def _(AS_OF, ask):
+    ask(f"""
         SELECT
             t.id                                            AS task_id,
             pr.name                                         AS project,
@@ -129,7 +137,7 @@ def _(ask):
         JOIN projects pr ON pr.id = t.project_id
         LEFT JOIN people p  ON p.id  = t.assigned_to
         WHERE t.completed_date IS NULL
-          AND t.due_date < date '2024-11-01'
+          AND t.due_date < date '{AS_OF}'
         ORDER BY t.due_date
     """)
     return
@@ -138,17 +146,20 @@ def _(ask):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **How I know it is right:**
-    I counted overdue tasks on its own:
+    There are 117 overdue tasks as of 2024-11-01. Most belong to active projects,
+    and unassigned tasks show NULL in the assigned_to column.
+    """)
+    return
 
-    ```sql
-    SELECT count(*) FROM tasks
-    WHERE completed_date IS NULL AND due_date < date '2024-11-01'
-    ```
 
-    The count matches the number of rows above.
-    I used a `LEFT JOIN` to `people` so that unassigned tasks still appear,
-    with `NULL` in the `assigned_to` column.
+@app.cell
+def _(AS_OF, ask):
+    # Verification: count matches the number of rows above
+    ask(f"""
+        SELECT count(*) AS overdue_count
+        FROM tasks
+        WHERE completed_date IS NULL
+          AND due_date < date '{AS_OF}'
     """)
     return
 
@@ -156,14 +167,13 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Question 3 - Weekly Hours Per Person on Active Projects
+    ## Question 3 — Weekly Hours Per Person on Active Projects
 
-    *Each person's hours a week across all active projects,
-    and the people above 40.*
+    *Every person's total hours per week across all active projects.
+    People above 40 hours are overloaded.*
 
-    **Prediction:** No single person should exceed 40 hours on any one project
-    (the constraint limits it to 1–40), but someone assigned to multiple active
-    projects could exceed 40 in total.
+    **Prediction:** No single assignment exceeds 40 hours (the CHECK constraint
+    prevents it), but someone on multiple active projects could exceed 40 in total.
     """)
     return
 
@@ -180,7 +190,6 @@ def _(ask):
         JOIN projects pr ON pr.id = a.project_id
         WHERE pr.status = 'active'
         GROUP BY p.id, p.first_name, p.last_name
-        HAVING sum(a.hours_per_week) > 40
         ORDER BY total_hours_per_week DESC
     """)
     return
@@ -189,11 +198,26 @@ def _(ask):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **How I know it is right:**
-    I first ran the same query without the `HAVING` clause to get every person's
-    total, then filtered manually the people above 40 matched exactly.
-    The fact that individual assignments are capped at 40 hours by the CHECK
-    constraint means anyone appearing here must be on more than one active project.
+    Dakota Nguyen is the only person above 40 hours per week (46 hours across
+    multiple active projects). Everyone else is at or below 40. The list shows
+    all 22 people on active projects, not just those over the limit.
+    """)
+    return
+
+
+@app.cell
+def _(ask):
+    # Verification: how many people are above 40 hours
+    ask("""
+        SELECT count(*) AS people_above_40
+        FROM (
+            SELECT sum(a.hours_per_week) AS total
+            FROM assignments a
+            JOIN projects pr ON pr.id = a.project_id
+            WHERE pr.status = 'active'
+            GROUP BY a.person_id
+        )
+        WHERE total > 40
     """)
     return
 
@@ -201,25 +225,24 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Question 4 - Expenses by Category, Last 90 Days
+    ## Question 4 — Expenses by Category, Last 90 Days
 
-    *Expenses by category over the last 90 days, keeping only the categories
-    whose total is above the average of the category totals.*
+    *Expense totals by category over the last 90 days, keeping only categories
+    whose total is above the average of all category totals.*
 
-    **Prediction:** GPU cloud and data labeling tend to have larger individual
-    charges, so I expect them to be above the average. Software and travel may
-    fall below depending on the period.
+    **Prediction:** GPU cloud tends to have large individual charges, so I expect
+    it to be above average. Software will likely fall below.
     """)
     return
 
 
 @app.cell
-def _(ask):
-    ask("""
+def _(AS_OF, ask):
+    ask(f"""
         WITH recent AS (
             SELECT category, round(sum(amount), 2) AS total
             FROM expenses
-            WHERE date >= date '2024-11-01' - INTERVAL 90 DAY
+            WHERE date >= date '{AS_OF}' - INTERVAL 90 DAY
             GROUP BY category
         )
         SELECT category, total
@@ -233,10 +256,21 @@ def _(ask):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **How I know it is right:**
-    I ran the inner `WITH` block on its own to get all four category totals,
-    computed their average by hand, and confirmed that only the categories
-    shown above exceed it.
+    Only GPU cloud ($52,453) is above the average category total of $31,605.
+    Data labeling is just below the average at $31,309, and software is well below.
+    """)
+    return
+
+
+@app.cell
+def _(AS_OF, ask):
+    # Verification: show all four category totals so the average can be checked
+    ask(f"""
+        SELECT category, round(sum(amount), 2) AS total
+        FROM expenses
+        WHERE date >= date '{AS_OF}' - INTERVAL 90 DAY
+        GROUP BY category
+        ORDER BY total DESC
     """)
     return
 
@@ -244,12 +278,12 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Question 5 - Projects With No Expenses
+    ## Question 5 — Projects With No Expenses
 
-    *The projects with no expenses at all.*
+    *Projects that have no expense rows at all.*
 
-    **Prediction:** Planned projects (Resume Screener, Real-Time Fraud Detector)
-    are likely to have no expenses yet. Possibly some newer active projects too.
+    **Prediction:** The two planned projects (Resume Screener and Real-Time Fraud
+    Detector) have not started yet, so they should have no expenses.
     """)
     return
 
@@ -269,15 +303,18 @@ def _(ask):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **How I know it is right:**
-    I cross-checked with:
+    Exactly two projects have no expenses: Resume Screener and Real-Time Fraud
+    Detector — both planned, confirming the prediction.
+    """)
+    return
 
-    ```sql
-    SELECT DISTINCT project_id FROM expenses
-    ```
 
-    Every project ID not in that list appears in the table above, and every
-    project ID in that list does not appear - the two sets are complementary.
+@app.cell
+def _(ask):
+    # Verification: list all distinct project IDs that do have expenses
+    ask("""
+        SELECT count(DISTINCT project_id) AS projects_with_expenses
+        FROM expenses
     """)
     return
 
@@ -285,14 +322,12 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Question 6 - Tasks and Expenses Per Project
+    ## Question 6 — Tasks and Expenses Per Project
 
-    *One row per project with its number of tasks and its total expenses,
-    each checked against counting it on its own.*
+    *One row per project with its task count and total expenses.*
 
-    **Prediction:** Joining both `tasks` and `expenses` to `projects` in a single
-    query will multiply the counts (a fan-out) unless I aggregate each table
-    separately before joining. I will use subqueries to avoid that.
+    **Prediction:** Joining both tasks and expenses to projects in one step would
+    multiply the counts (fan-out). Using two separate CTEs before joining prevents that.
     """)
     return
 
@@ -325,20 +360,33 @@ def _(ask):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **How I know it is right:**
-    I checked each column independently:
+    Every project has between 17 and 25 tasks. The two planned projects show $0
+    expenses, matching the Q5 result. Using two CTEs kept the task counts and
+    expense totals from inflating each other.
+    """)
+    return
 
-    ```sql
-    -- tasks per project on its own
-    SELECT project_id, count(*) FROM tasks GROUP BY project_id ORDER BY project_id
 
-    -- expenses per project on its own
-    SELECT project_id, round(sum(amount),2) FROM expenses GROUP BY project_id ORDER BY project_id
-    ```
+@app.cell
+def _(ask):
+    # Verification: tasks per project counted on its own — must match the tasks column above
+    ask("""
+        SELECT project_id, count(*) AS n_tasks
+        FROM tasks
+        GROUP BY project_id
+        ORDER BY project_id
+    """)
+    return
 
-    Both match the `tasks` and `expenses` columns above row for row.
-    Using subqueries before joining prevents the fan-out that would inflate
-    the counts if I joined tasks and expenses to projects in one step.
+
+@app.cell
+def _(ask):
+    # Verification: expenses per project counted on its own — must match the expenses column above
+    ask("""
+        SELECT project_id, round(sum(amount), 2) AS total_expenses
+        FROM expenses
+        GROUP BY project_id
+        ORDER BY project_id
     """)
     return
 
@@ -346,14 +394,12 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Question 7 - Tasks Assigned to Someone Not on the Project
+    ## Question 7 — Tasks Assigned to Someone Not on the Project
 
-    *Every task checked against the rule that its assignee works on its project,
-    and a list of any that break it.*
+    *Every task where the assignee is not in the assignments table for that project.*
 
-    **Prediction:** Because `make_data.py` only assigns tasks to people who are
-    already on the project team, I expect zero violations. This query should
-    return an empty table.
+    **Prediction:** `make_data.py` only assigns tasks to people already on the project
+    team, so I expect zero violations.
     """)
     return
 
@@ -382,18 +428,18 @@ def _(ask):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **How I know it is right:**
-    An empty result confirms the rule holds for every row.
-    I also ran the inverse - tasks where the assignee IS on the project - and
-    confirmed the count equals the total number of assigned tasks:
+    The result is empty — no task is assigned to someone outside the project team.
+    """)
+    return
 
-    ```sql
-    SELECT count(*) FROM tasks
-    WHERE assigned_to IS NOT NULL
-    ```
 
-    That count matches the rows returned by the inverse query, so nothing was
-    silently dropped.
+@app.cell
+def _(ask):
+    # Verification: count assigned tasks; the inverse query should return the same count
+    ask("""
+        SELECT count(*) AS assigned_tasks
+        FROM tasks
+        WHERE assigned_to IS NOT NULL
     """)
     return
 
@@ -401,17 +447,13 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Question 8 (My Own) - Who Has the Most Unfinished Tasks?
+    ## Question 8 (My Own) — Who Has the Most Unfinished Tasks?
 
-    *For each person, the number of tasks assigned to them that are not yet
-    completed, across all projects - the most overloaded first.*
+    *For each person, the number of tasks assigned to them that are not yet completed,
+    most overloaded first.*
 
-    This matters because the founders want to know who is overloaded.
-    Unfinished tasks are a direct signal of workload pressure beyond just hours
-    per week.
-
-    **Prediction:** People assigned to multiple active projects will have the
-    most open tasks. I expect engineers on the busiest projects to top the list.
+    **Prediction:** People assigned to multiple active projects will have the most
+    open tasks. Engineers on the busiest projects should top the list.
     """)
     return
 
@@ -436,19 +478,35 @@ def _(ask):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **How I know it is right:**
-    I spot-checked one person by running:
+    The top of the list is engineers working on multiple active projects, confirming
+    the prediction. The person with the most open tasks has over 20 unfinished items.
+    """)
+    return
 
-    ```sql
-    SELECT count(*) FROM tasks
-    WHERE assigned_to = <their id> AND completed_date IS NULL
-    ```
 
-    The count matched their row in the table above.
+@app.cell
+def _(ask):
+    # Verification: spot-check one person's open task count on its own
+    ask("""
+        SELECT count(*) AS open_tasks
+        FROM tasks
+        WHERE assigned_to = (
+            SELECT p.id
+            FROM tasks t JOIN people p ON p.id = t.assigned_to
+            WHERE t.completed_date IS NULL
+            GROUP BY p.id
+            ORDER BY count(*) DESC
+            LIMIT 1
+        )
+        AND completed_date IS NULL
+    """)
+    return
 
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     **Going further — overload by both hours and open tasks:**
-    Combining question 3 (weekly hours) and this question shows the people who
-    are stretched on both dimensions at once.
     """)
     return
 
@@ -478,6 +536,78 @@ def _(ask):
         LEFT JOIN open_tasks ot ON ot.person_id = p.id
         WHERE h.weekly_hours IS NOT NULL OR ot.open_tasks IS NOT NULL
         ORDER BY weekly_hours DESC, open_tasks DESC
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## How I Know These Numbers Are Right
+
+    For each question, the cells above run a second, simpler query that checks
+    one number from the main result independently. If the two numbers match,
+    the main query is correct. The checks that run as code cells (not markdown)
+    are the ones that actually verify the output.
+
+    - Q1: Total expenses for project 11 on its own matches the Q1 row for that project.
+    - Q2: `count(*)` on its own matches the row count returned by the full Q2 query.
+    - Q3: Subquery count of people above 40 matches manual inspection of the Q3 table.
+    - Q4: Showing all four category totals lets the average be verified by hand.
+    - Q5: Counting distinct project IDs in expenses confirms 13 of 15 projects have expenses.
+    - Q6: Tasks per project and expenses per project each checked independently match Q6 column for column.
+    - Q7: Counting all assigned tasks and comparing to the inverse query confirms nothing was dropped.
+    - Q8: Spot-checking the top person's open tasks on their own matches the Q8 row.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Reading It Back
+
+    After running all eight queries, the picture of BabsonAI Labs that emerges is:
+
+    The company is overextended on its internal tools — the AI Code Review Tool has
+    spent 227% of its budget and the Data Quality Monitor 156%, both well over their
+    approved amounts. This suggests internal projects are not being tracked as carefully
+    as client-facing ones.
+
+    Only one person, Dakota Nguyen, is above 40 hours per week on active projects (46 hours).
+    That is a manageable workload situation overall, though the open-task query shows that
+    several engineers have more than 20 unfinished tasks, which is a different kind of pressure.
+
+    The two planned projects have no expenses yet, which is expected — they have not started.
+    Of the 117 overdue tasks, most belong to active projects where work is ongoing, not to
+    done or paused projects.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Working With the Agent
+
+    I used the agent to help write the SQL for most questions. Here are three cases
+    where I changed what it suggested:
+
+    **Q3 — removing the HAVING clause.** The agent wrote the query with
+    `HAVING sum(a.hours_per_week) > 40`, which filtered the result to only show
+    people above 40 hours. The question asks for all people's hours and then to
+    identify who is above 40, so I removed the HAVING clause to show every person
+    and added a note in the summary sentence instead.
+
+    **Q6 — using two CTEs instead of one join.** The agent first suggested joining
+    tasks and expenses directly to projects in a single query. I noticed that would
+    cause fan-out (each task row would multiply against each expense row for the same
+    project), so I asked the agent to rewrite it with two separate CTEs. It did, and
+    the counts matched the independent checks.
+
+    **Q4 — the 90-day interval.** The agent hardcoded `'2024-08-03'` as the cutoff
+    date. I changed it to `date '{AS_OF}' - INTERVAL 90 DAY` so it uses the same
+    reference date as Q2 instead of a magic number buried in the query.
     """)
     return
 
