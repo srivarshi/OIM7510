@@ -1,193 +1,192 @@
 id,project_id,date,amount,category,note
-1,1,2024-05-22,454.19,software,Anthropic API credits
-2,1,2023-10-05,1176.65,travel,ICLR registration
-3,1,2022-10-03,1168.28,software,Anthropic API credits
-4,1,2024-09-16,1166.38,travel,Team offsite travel
-5,1,2022-07-14,1651.86,data labeling,MTurk HIT batch
-6,1,2023-08-27,5419.79,GPU cloud,Azure ML compute
-7,1,2022-12-24,2518.26,travel,NeurIPS conference
-8,1,2024-05-13,579.66,software,Weights & Biases Pro
-9,1,2024-06-28,4901.23,GPU cloud,CoreWeave batch job
-10,1,2024-04-16,4554.37,data labeling,Scale AI annotation batch
-11,1,2022-07-24,770.93,data labeling,Labelbox project
-12,1,2022-09-11,1378.32,software,Datadog monitoring
-13,2,2023-02-09,3551.81,GPU cloud,CoreWeave batch job
-14,2,2024-06-28,758.48,travel,Team offsite travel
-15,2,2023-06-20,1309.5,software,Anthropic API credits
-16,2,2023-04-26,4513.64,GPU cloud,CoreWeave batch job
-17,2,2023-11-02,7116.84,GPU cloud,GCP A100 cluster
-18,2,2023-10-12,4003.41,data labeling,Scale AI annotation batch
-19,2,2022-10-09,343.56,data labeling,MTurk HIT batch
-20,2,2023-06-19,3907.62,GPU cloud,Azure ML compute
-21,2,2024-01-30,1510.46,travel,NeurIPS conference
-22,2,2023-08-05,1063.72,data labeling,Scale AI annotation batch
-23,2,2024-09-05,721.36,travel,ICLR registration
-24,3,2023-07-17,392.22,software,Weights & Biases Pro
-25,3,2024-06-11,1118.19,travel,Team offsite travel
-26,3,2023-07-09,2948.72,travel,Client on-site visit
-27,3,2023-09-12,219.12,travel,ICLR registration
-28,3,2024-04-02,2310.52,travel,NeurIPS conference
-29,3,2024-08-19,1459.62,software,Anthropic API credits
-30,3,2024-10-31,3196.64,GPU cloud,Azure ML compute
-31,3,2023-05-02,2487.36,data labeling,Scale AI annotation batch
-32,3,2024-05-29,4638.6,data labeling,Appen data collection
-33,3,2024-10-16,1836.45,software,GitHub Copilot seats
-34,3,2024-09-21,480.66,software,Anthropic API credits
-35,3,2023-06-06,2438.4,data labeling,Appen data collection
-36,3,2024-07-16,1829.95,software,Datadog monitoring
-37,3,2024-09-02,4403.73,data labeling,Labelbox project
-38,4,2024-03-05,418.69,travel,Sales demo trip
-39,4,2024-09-11,7271.66,GPU cloud,AWS EC2 training run
-40,4,2024-08-31,1004.31,data labeling,Internal labeling sprint
-41,4,2024-05-26,276.67,software,Weights & Biases Pro
-42,4,2024-07-13,727.43,data labeling,Internal labeling sprint
-43,4,2024-06-07,569.44,travel,Client on-site visit
-44,4,2024-09-28,361.66,travel,Team offsite travel
-45,4,2023-03-23,1308.66,travel,ICLR registration
-46,4,2024-10-13,1047.72,GPU cloud,GCP A100 cluster
-47,4,2023-05-05,1715.26,travel,ICLR registration
-48,5,2023-07-03,2653.18,GPU cloud,Lambda Labs GPU rental
-49,5,2024-08-04,2059.97,data labeling,Labelbox project
-50,5,2024-06-21,1251.81,travel,Team offsite travel
-51,5,2023-09-30,1138.83,data labeling,MTurk HIT batch
-52,5,2023-10-09,2238.0,travel,Sales demo trip
-53,5,2023-06-24,4898.91,data labeling,Scale AI annotation batch
-54,5,2024-08-08,1689.41,travel,Sales demo trip
-55,5,2024-09-14,1926.95,data labeling,Labelbox project
-56,5,2023-09-24,112.82,software,OpenAI API credits
-57,6,2023-12-15,1004.68,GPU cloud,GCP A100 cluster
-58,6,2024-07-03,5540.18,GPU cloud,Lambda Labs GPU rental
-59,6,2024-09-14,831.78,GPU cloud,GCP A100 cluster
-60,6,2024-06-03,808.35,travel,NeurIPS conference
-61,6,2024-05-15,7951.13,GPU cloud,GCP A100 cluster
-62,6,2024-02-11,3014.13,data labeling,Internal labeling sprint
-63,6,2024-02-02,1758.7,software,OpenAI API credits
-64,6,2024-02-01,1593.22,data labeling,Appen data collection
-65,6,2024-06-11,2629.42,data labeling,Appen data collection
-66,6,2024-10-07,1072.7,software,Datadog monitoring
-67,6,2023-11-16,1039.69,travel,Team offsite travel
-68,6,2024-04-30,1432.55,data labeling,Internal labeling sprint
-69,6,2024-08-28,978.45,data labeling,MTurk HIT batch
-70,6,2024-06-14,1355.5,travel,Client on-site visit
-71,6,2024-05-29,575.46,travel,Sales demo trip
-72,7,2024-06-18,1311.08,software,OpenAI API credits
-73,7,2024-02-17,1699.78,travel,ICLR registration
-74,7,2024-05-17,2072.69,data labeling,Scale AI annotation batch
-75,7,2024-04-06,6534.88,GPU cloud,AWS EC2 training run
-76,7,2024-04-16,4386.53,data labeling,Appen data collection
-77,7,2024-01-08,463.03,software,Anthropic API credits
-78,7,2024-09-02,4597.87,data labeling,Scale AI annotation batch
-79,7,2024-05-02,2894.77,data labeling,Appen data collection
-80,7,2024-08-26,1090.62,software,Datadog monitoring
-81,7,2024-05-13,751.31,software,Anthropic API credits
-82,7,2024-02-20,2447.89,travel,Team offsite travel
-83,7,2024-04-14,1237.97,travel,ICLR registration
-84,8,2024-05-24,6059.39,GPU cloud,CoreWeave batch job
-85,8,2024-09-01,2713.94,GPU cloud,Azure ML compute
-86,8,2024-05-28,2085.25,data labeling,MTurk HIT batch
-87,8,2024-07-22,1509.44,data labeling,Appen data collection
-88,8,2024-09-23,671.05,travel,Team offsite travel
-89,8,2024-04-12,1454.61,software,OpenAI API credits
-90,8,2024-03-02,1667.04,travel,NeurIPS conference
-91,8,2024-02-04,3592.94,GPU cloud,AWS EC2 training run
-92,8,2024-04-18,342.96,data labeling,Scale AI annotation batch
-93,8,2024-03-02,1929.94,travel,ICLR registration
-94,8,2024-02-09,218.51,travel,Team offsite travel
-95,8,2024-02-09,1682.37,travel,Client on-site visit
-96,8,2024-06-26,83.43,software,Weights & Biases Pro
-97,8,2024-03-26,2770.54,travel,NeurIPS conference
-98,8,2024-05-09,3212.97,data labeling,Labelbox project
-99,9,2024-09-20,823.95,software,Anthropic API credits
-100,9,2024-06-26,1151.75,software,Datadog monitoring
-101,9,2024-08-23,4191.89,data labeling,MTurk HIT batch
-102,9,2024-03-24,3539.59,GPU cloud,AWS EC2 training run
-103,9,2024-06-30,357.12,travel,Sales demo trip
-104,9,2024-03-22,4248.94,GPU cloud,GCP A100 cluster
-105,9,2024-07-23,2936.52,travel,ICLR registration
-106,9,2024-10-22,819.14,GPU cloud,CoreWeave batch job
-107,9,2024-06-30,1574.15,data labeling,Internal labeling sprint
-108,9,2024-10-17,4572.73,GPU cloud,Azure ML compute
-109,9,2024-10-24,6878.21,GPU cloud,GCP A100 cluster
-110,9,2024-07-29,1581.44,GPU cloud,GCP A100 cluster
-111,9,2024-05-16,654.86,travel,Client on-site visit
-112,10,2024-06-24,1274.77,travel,Sales demo trip
-113,10,2024-08-07,3803.65,data labeling,Scale AI annotation batch
-114,10,2024-04-26,902.32,software,GitHub Copilot seats
-115,10,2024-09-02,6267.54,GPU cloud,Azure ML compute
-116,10,2024-04-08,1975.54,travel,ICLR registration
-117,10,2024-05-29,1196.27,travel,Team offsite travel
-118,10,2024-05-18,2103.15,travel,Team offsite travel
-119,10,2024-10-15,1932.12,travel,Client on-site visit
-120,10,2024-04-22,1559.47,data labeling,Scale AI annotation batch
-121,10,2024-10-07,1290.94,travel,NeurIPS conference
-122,10,2024-04-24,60.13,software,GitHub Copilot seats
-123,10,2024-07-02,1534.63,software,Datadog monitoring
-124,11,2024-06-17,2325.6,data labeling,Scale AI annotation batch
-125,11,2024-05-07,450.93,travel,Client on-site visit
-126,11,2024-10-01,6383.29,GPU cloud,CoreWeave batch job
-127,11,2024-07-14,1358.67,travel,Client on-site visit
-128,11,2024-07-02,4789.7,GPU cloud,CoreWeave batch job
-129,11,2024-06-13,952.55,data labeling,Appen data collection
-130,11,2024-09-04,334.57,software,Anthropic API credits
-131,11,2024-07-10,2279.18,data labeling,Appen data collection
-132,11,2024-08-01,904.76,travel,Client on-site visit
-133,11,2024-09-30,3198.34,data labeling,Appen data collection
-134,12,2024-08-17,550.76,GPU cloud,GCP A100 cluster
-135,12,2024-09-06,2451.41,travel,ICLR registration
-136,12,2024-08-25,889.7,software,Datadog monitoring
-137,12,2024-08-22,3135.09,data labeling,MTurk HIT batch
-138,12,2024-08-20,1134.9,data labeling,Appen data collection
-139,12,2024-08-14,2257.65,travel,ICLR registration
-140,12,2024-08-02,1112.48,travel,Sales demo trip
-141,12,2024-09-02,272.08,software,Datadog monitoring
-142,12,2024-10-18,1145.66,data labeling,Internal labeling sprint
-143,12,2024-07-24,3788.41,GPU cloud,Lambda Labs GPU rental
-144,12,2024-09-13,1362.31,software,GitHub Copilot seats
-145,12,2024-08-01,1487.6,data labeling,MTurk HIT batch
-146,12,2024-09-05,647.64,data labeling,Appen data collection
-147,12,2024-09-11,1696.23,travel,Sales demo trip
-148,12,2024-06-10,2414.02,travel,Sales demo trip
-149,12,2024-10-31,1294.45,software,Weights & Biases Pro
-150,13,2024-09-23,5485.2,GPU cloud,GCP A100 cluster
-151,13,2024-07-06,2947.14,data labeling,Internal labeling sprint
-152,13,2024-11-01,2429.45,travel,ICLR registration
-153,13,2024-07-13,2440.54,GPU cloud,AWS EC2 training run
-154,13,2024-08-17,2138.33,data labeling,Appen data collection
-155,13,2024-07-04,2569.02,data labeling,MTurk HIT batch
-156,13,2024-10-26,1925.37,software,Datadog monitoring
-157,13,2024-08-14,2839.18,GPU cloud,GCP A100 cluster
-158,13,2024-09-05,1552.19,travel,NeurIPS conference
-159,13,2024-08-26,2221.58,travel,Client on-site visit
-160,14,2024-09-08,137.13,software,GitHub Copilot seats
-161,14,2024-09-13,5359.77,GPU cloud,AWS EC2 training run
-162,14,2024-10-06,1119.93,data labeling,Labelbox project
-163,14,2024-10-11,2303.94,data labeling,MTurk HIT batch
-164,14,2024-09-21,1963.33,travel,NeurIPS conference
-165,14,2024-09-20,437.2,data labeling,Appen data collection
-166,14,2024-10-15,2318.9,data labeling,Appen data collection
-167,14,2024-08-27,2587.59,GPU cloud,GCP A100 cluster
-168,14,2024-08-14,6496.27,GPU cloud,CoreWeave batch job
-169,14,2024-09-11,1226.25,data labeling,MTurk HIT batch
-170,14,2024-10-25,6969.77,GPU cloud,Azure ML compute
-171,14,2024-09-19,1242.05,software,Weights & Biases Pro
-172,14,2024-09-15,6841.38,GPU cloud,Azure ML compute
-173,14,2024-10-18,3073.79,data labeling,MTurk HIT batch
-174,14,2024-08-16,1421.29,data labeling,MTurk HIT batch
-175,14,2024-09-17,5700.77,GPU cloud,GCP A100 cluster
-176,15,2024-10-09,586.03,travel,Team offsite travel
-177,15,2024-09-12,1562.68,travel,Team offsite travel
-178,15,2024-09-11,2601.32,data labeling,Internal labeling sprint
-179,15,2024-09-21,4257.33,data labeling,Labelbox project
-180,15,2024-10-31,571.88,GPU cloud,Azure ML compute
-181,15,2024-10-23,2104.54,data labeling,Labelbox project
-182,15,2024-10-14,1576.83,travel,Team offsite travel
-183,15,2024-09-11,431.48,travel,Team offsite travel
-184,15,2024-09-19,745.21,GPU cloud,GCP A100 cluster
-185,15,2024-09-19,1090.58,data labeling,Internal labeling sprint
-186,15,2024-10-18,2363.13,travel,Sales demo trip
-187,15,2024-10-03,516.99,travel,Sales demo trip
-188,15,2024-10-20,4573.3,GPU cloud,Azure ML compute
-189,15,2024-10-23,1525.73,software,Weights & Biases Pro
-190,15,2024-09-14,2971.37,travel,Sales demo trip
-191,15,2024-09-20,7061.07,GPU cloud,GCP A100 cluster
-192,15,2024-09-17,3114.33,GPU cloud,Lambda Labs GPU rental
+1,1,2022-12-07,2948.72,travel,Client on-site visit
+2,1,2023-02-10,219.12,travel,ICLR registration
+3,1,2023-09-01,2310.52,travel,NeurIPS conference
+4,1,2024-01-18,1459.62,software,Anthropic API credits
+5,1,2024-03-31,3196.64,GPU cloud,Azure ML compute
+6,1,2024-04-14,855.66,data labeling,Scale AI annotation batch
+7,1,2023-07-21,1387.84,software,OpenAI API credits
+8,1,2024-03-16,1836.45,software,GitHub Copilot seats
+9,1,2024-02-20,480.66,software,Anthropic API credits
+10,1,2022-11-04,2438.4,data labeling,Appen data collection
+11,2,2024-08-19,1121.01,software,Datadog monitoring
+12,2,2024-07-12,2511.69,travel,Sales demo trip
+13,2,2022-11-23,2769.88,data labeling,Internal labeling sprint
+14,2,2024-03-31,268.81,software,GitHub Copilot seats
+15,2,2024-03-03,1004.31,data labeling,Internal labeling sprint
+16,2,2023-11-27,276.67,software,Weights & Biases Pro
+17,2,2024-01-14,727.43,data labeling,Internal labeling sprint
+18,2,2023-12-09,569.44,travel,Client on-site visit
+19,2,2024-03-31,361.66,travel,Team offsite travel
+20,2,2024-09-10,260.96,travel,ICLR registration
+21,2,2024-10-03,474.91,software,GitHub Copilot seats
+22,2,2023-11-08,3083.97,GPU cloud,AWS EC2 training run
+23,2,2022-11-01,7509.37,GPU cloud,CoreWeave batch job
+24,2,2022-10-03,2653.18,GPU cloud,Lambda Labs GPU rental
+25,2,2024-10-24,3315.17,data labeling,Labelbox project
+26,2,2023-09-27,1455.9,travel,ICLR registration
+27,2,2022-11-22,2111.64,travel,Team offsite travel
+28,2,2022-12-31,1138.83,data labeling,MTurk HIT batch
+29,3,2023-05-11,2238.0,travel,Sales demo trip
+30,3,2023-01-24,4898.91,data labeling,Scale AI annotation batch
+31,3,2024-03-10,1689.41,travel,Sales demo trip
+32,3,2024-04-16,1926.95,data labeling,Labelbox project
+33,3,2023-04-26,112.82,software,OpenAI API credits
+34,3,2023-01-17,873.87,travel,Sales demo trip
+35,3,2024-08-31,751.82,GPU cloud,AWS EC2 training run
+36,3,2023-02-15,3516.99,GPU cloud,GCP A100 cluster
+37,3,2023-08-11,3845.61,data labeling,Internal labeling sprint
+38,3,2024-05-30,7951.13,GPU cloud,GCP A100 cluster
+39,3,2023-11-23,3014.13,data labeling,Internal labeling sprint
+40,3,2023-11-06,1758.7,software,OpenAI API credits
+41,3,2023-11-04,1593.22,data labeling,Appen data collection
+42,3,2024-07-23,2629.42,data labeling,Appen data collection
+43,3,2024-06-21,671.53,software,Datadog monitoring
+44,3,2023-06-02,1039.69,travel,Team offsite travel
+45,3,2024-04-29,1432.55,data labeling,Internal labeling sprint
+46,4,2024-06-17,1833.75,software,OpenAI API credits
+47,4,2024-09-21,1683.98,travel,Team offsite travel
+48,4,2023-11-17,769.34,travel,NeurIPS conference
+49,4,2024-03-14,1193.48,GPU cloud,Lambda Labs GPU rental
+50,4,2023-11-30,2072.69,data labeling,Scale AI annotation batch
+51,4,2023-09-09,6534.88,GPU cloud,AWS EC2 training run
+52,4,2023-09-30,4386.53,data labeling,Appen data collection
+53,4,2023-03-16,463.03,software,Anthropic API credits
+54,4,2024-07-03,4597.87,data labeling,Scale AI annotation batch
+55,4,2023-11-01,2894.77,data labeling,Appen data collection
+56,4,2024-06-20,1090.62,software,Datadog monitoring
+57,4,2023-11-23,751.31,software,Anthropic API credits
+58,5,2024-09-23,2332.56,travel,Client on-site visit
+59,5,2024-06-14,660.2,software,OpenAI API credits
+60,5,2024-01-13,6059.39,GPU cloud,CoreWeave batch job
+61,5,2024-08-01,2713.94,GPU cloud,Azure ML compute
+62,5,2024-01-22,2085.25,data labeling,MTurk HIT batch
+63,5,2024-05-11,1509.44,data labeling,Appen data collection
+64,5,2024-09-14,671.05,travel,Team offsite travel
+65,5,2023-10-22,1454.61,software,OpenAI API credits
+66,5,2023-07-31,1667.04,travel,NeurIPS conference
+67,5,2023-06-07,3592.94,GPU cloud,AWS EC2 training run
+68,5,2023-11-02,342.96,data labeling,Scale AI annotation batch
+69,5,2023-08-01,1929.94,travel,ICLR registration
+70,5,2023-06-17,218.51,travel,Team offsite travel
+71,5,2023-06-18,1682.37,travel,Client on-site visit
+72,5,2024-03-20,83.43,software,Weights & Biases Pro
+73,5,2023-09-18,2770.54,travel,NeurIPS conference
+74,6,2023-12-08,3212.97,data labeling,Labelbox project
+75,6,2024-01-15,1600.13,software,Anthropic API credits
+76,6,2024-03-26,3942.48,GPU cloud,Azure ML compute
+77,6,2024-02-01,3515.0,data labeling,Labelbox project
+78,6,2023-10-18,3539.59,GPU cloud,AWS EC2 training run
+79,6,2024-05-01,357.12,travel,Sales demo trip
+80,6,2023-10-13,4248.94,GPU cloud,GCP A100 cluster
+81,6,2024-06-16,2936.52,travel,ICLR registration
+82,6,2023-09-22,2223.25,GPU cloud,CoreWeave batch job
+83,6,2023-09-24,2787.65,travel,ICLR registration
+84,6,2024-06-15,1333.31,software,Weights & Biases Pro
+85,6,2023-09-09,4818.91,data labeling,MTurk HIT batch
+86,6,2023-10-10,1706.6,data labeling,Appen data collection
+87,6,2024-11-01,4292.38,data labeling,Internal labeling sprint
+88,6,2024-09-21,1492.5,software,Datadog monitoring
+89,6,2024-09-16,7807.42,GPU cloud,CoreWeave batch job
+90,6,2024-04-11,2241.08,GPU cloud,AWS EC2 training run
+91,7,2024-10-31,823.57,software,Weights & Biases Pro
+92,7,2024-05-19,1577.92,software,GitHub Copilot seats
+93,7,2024-04-26,1196.27,travel,Team offsite travel
+94,7,2024-04-05,2103.15,travel,Team offsite travel
+95,7,2024-05-31,2434.55,travel,Client on-site visit
+96,7,2024-05-17,1656.66,GPU cloud,AWS EC2 training run
+97,7,2024-06-11,1995.29,data labeling,Appen data collection
+98,7,2024-06-06,3835.52,GPU cloud,AWS EC2 training run
+99,7,2024-03-08,220.23,software,GitHub Copilot seats
+100,7,2024-10-12,1753.27,travel,Team offsite travel
+101,8,2024-03-17,3154.36,GPU cloud,AWS EC2 training run
+102,8,2024-07-16,6977.89,GPU cloud,CoreWeave batch job
+103,8,2024-08-30,3408.5,GPU cloud,Azure ML compute
+104,8,2024-06-04,4789.7,GPU cloud,CoreWeave batch job
+105,8,2024-04-27,952.55,data labeling,Appen data collection
+106,8,2024-10-10,334.57,software,Anthropic API credits
+107,8,2024-06-21,2279.18,data labeling,Appen data collection
+108,8,2024-08-03,904.76,travel,Client on-site visit
+109,8,2024-05-11,2451.95,data labeling,Appen data collection
+110,8,2024-02-04,4759.47,data labeling,MTurk HIT batch
+111,8,2024-08-13,1617.95,software,Weights & Biases Pro
+112,8,2024-07-21,889.7,software,Datadog monitoring
+113,8,2024-07-14,3135.09,data labeling,MTurk HIT batch
+114,8,2024-07-10,1134.9,data labeling,Appen data collection
+115,8,2024-06-29,2257.65,travel,ICLR registration
+116,9,2024-06-05,1617.41,data labeling,MTurk HIT batch
+117,9,2024-03-30,2809.79,travel,ICLR registration
+118,9,2024-07-18,1145.66,data labeling,Internal labeling sprint
+119,9,2024-10-28,5812.75,GPU cloud,Lambda Labs GPU rental
+120,9,2024-09-29,2139.94,travel,ICLR registration
+121,9,2024-04-05,1973.34,travel,Team offsite travel
+122,9,2024-08-16,1024.47,data labeling,MTurk HIT batch
+123,9,2024-03-19,1457.39,travel,Team offsite travel
+124,9,2024-06-11,1696.23,travel,Sales demo trip
+125,9,2024-03-10,2414.02,travel,Sales demo trip
+126,9,2024-07-31,1294.45,software,Weights & Biases Pro
+127,9,2024-09-13,2361.73,GPU cloud,AWS EC2 training run
+128,9,2024-08-13,1244.72,software,OpenAI API credits
+129,9,2024-09-20,1405.28,travel,ICLR registration
+130,9,2024-05-06,2165.01,GPU cloud,AWS EC2 training run
+131,9,2024-06-04,2138.33,data labeling,Appen data collection
+132,10,2024-04-07,2569.02,data labeling,MTurk HIT batch
+133,10,2024-04-22,276.34,software,Datadog monitoring
+134,10,2024-06-19,1912.41,data labeling,MTurk HIT batch
+135,10,2024-08-02,1937.01,data labeling,Internal labeling sprint
+136,10,2024-10-02,5725.72,GPU cloud,Lambda Labs GPU rental
+137,10,2024-06-16,137.13,software,GitHub Copilot seats
+138,10,2024-06-27,5359.77,GPU cloud,AWS EC2 training run
+139,10,2024-08-11,1119.93,data labeling,Labelbox project
+140,10,2024-08-22,2303.94,data labeling,MTurk HIT batch
+141,10,2024-10-22,1334.13,travel,NeurIPS conference
+142,10,2024-09-11,3389.35,data labeling,Labelbox project
+143,10,2024-10-06,1919.5,travel,Client on-site visit
+144,10,2024-08-30,2318.9,data labeling,Appen data collection
+145,10,2024-05-23,2587.59,GPU cloud,GCP A100 cluster
+146,10,2024-04-27,6496.27,GPU cloud,CoreWeave batch job
+147,10,2024-06-23,1226.25,data labeling,MTurk HIT batch
+148,10,2024-09-19,6969.77,GPU cloud,Azure ML compute
+149,10,2024-07-09,1242.05,software,Weights & Biases Pro
+150,11,2024-07-30,6841.38,GPU cloud,Azure ML compute
+151,11,2024-10-05,3073.79,data labeling,MTurk HIT batch
+152,11,2024-05-31,1421.29,data labeling,MTurk HIT batch
+153,11,2024-08-04,5700.77,GPU cloud,GCP A100 cluster
+154,11,2024-09-30,586.03,travel,Team offsite travel
+155,11,2024-06-17,1562.68,travel,Team offsite travel
+156,11,2024-06-12,2601.32,data labeling,Internal labeling sprint
+157,11,2024-07-20,4257.33,data labeling,Labelbox project
+158,11,2024-05-03,4134.57,GPU cloud,Azure ML compute
+159,11,2024-09-21,2675.56,data labeling,Appen data collection
+160,11,2024-10-23,1576.83,travel,Team offsite travel
+161,11,2024-06-12,431.48,travel,Team offsite travel
+162,11,2024-07-14,745.21,GPU cloud,GCP A100 cluster
+163,11,2024-07-13,1090.58,data labeling,Internal labeling sprint
+164,11,2024-09-04,1739.23,travel,Sales demo trip
+165,11,2024-05-30,2509.17,GPU cloud,CoreWeave batch job
+166,11,2024-05-11,1532.01,software,Weights & Biases Pro
+167,11,2024-06-25,2971.37,travel,Sales demo trip
+168,12,2024-06-09,2413.74,data labeling,MTurk HIT batch
+169,12,2024-09-21,1737.32,software,GitHub Copilot seats
+170,12,2024-07-24,6580.27,GPU cloud,GCP A100 cluster
+171,12,2024-09-18,373.66,software,Weights & Biases Pro
+172,12,2024-07-23,4085.57,data labeling,Labelbox project
+173,12,2024-08-11,1213.87,software,Weights & Biases Pro
+174,12,2024-08-14,1659.87,data labeling,MTurk HIT batch
+175,12,2024-06-25,314.4,software,Weights & Biases Pro
+176,12,2024-08-10,2627.73,travel,Client on-site visit
+177,12,2024-08-03,987.34,data labeling,Labelbox project
+178,15,2024-10-02,968.21,data labeling,Appen data collection
+179,15,2024-09-25,931.38,software,Datadog monitoring
+180,15,2024-10-03,6123.52,GPU cloud,Lambda Labs GPU rental
+181,15,2024-10-31,1001.69,software,Datadog monitoring
+182,15,2024-10-17,7791.13,GPU cloud,AWS EC2 training run
+183,15,2024-10-21,1092.13,software,GitHub Copilot seats
+184,15,2024-10-23,1295.7,data labeling,Appen data collection
+185,15,2024-10-24,603.01,software,Anthropic API credits
+186,15,2024-10-25,2581.09,data labeling,Internal labeling sprint
+187,15,2024-09-03,244.17,software,GitHub Copilot seats
+188,15,2024-09-08,2802.41,travel,Client on-site visit
+189,15,2024-09-30,303.18,data labeling,Appen data collection
+190,15,2024-10-15,2746.34,travel,NeurIPS conference
+191,15,2024-10-26,1868.81,software,OpenAI API credits
