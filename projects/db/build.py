@@ -313,5 +313,200 @@ def _(ask):
     return
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ## Answers You Already Knew
+
+    Before running any queries, some facts about the data are already known from
+    `make_data.py`. The cells below confirm them so a future reader can trust
+    that the load worked correctly.
+
+    - 25 people, 15 projects, one row per person-project pair in assignments
+    - Founders (id 1 and 2) have no manager — `manager_id` must be NULL for both
+    - Every assignment's `joined_date` is on or after both the project start and the person start
+    - No task is created before its assignee's `start_date`
+    """)
+    return
+
+
+@app.cell
+def _(ask):
+    # Founders must have NULL manager_id
+    ask("SELECT id, first_name, last_name, manager_id FROM people WHERE id IN (1, 2)")
+    return
+
+
+@app.cell
+def _(ask):
+    # joined_date must be >= both project start_date and person start_date
+    ask("""
+        SELECT count(*) AS bad_joins
+        FROM assignments a
+        JOIN people   p  ON p.id  = a.person_id
+        JOIN projects pr ON pr.id = a.project_id
+        WHERE a.joined_date < p.start_date
+           OR a.joined_date < pr.start_date
+    """)
+    return
+
+
+@app.cell
+def _(ask):
+    # No task created before its assignee's start date
+    ask("""
+        SELECT count(*) AS tasks_before_assignee_start
+        FROM tasks t
+        JOIN people p ON p.id = t.assigned_to
+        WHERE t.created_date < p.start_date
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ## A Look at the Data
+    """)
+    return
+
+
+@app.cell
+def _(ask):
+    # Tasks by completion status
+    ask("""
+        SELECT
+            CASE
+                WHEN completed_date IS NOT NULL THEN 'completed'
+                WHEN due_date < date '2024-11-01' THEN 'overdue'
+                ELSE 'open'
+            END                     AS status,
+            count(*)                AS tasks
+        FROM tasks
+        GROUP BY 1
+        ORDER BY 2 DESC
+    """)
+    return
+
+
+@app.cell
+def _(ask):
+    # People by title
+    ask("""
+        SELECT title, count(*) AS headcount
+        FROM people
+        GROUP BY title
+        ORDER BY headcount DESC
+    """)
+    return
+
+
+@app.cell
+def _(ask):
+    # Expenses by category
+    ask("""
+        SELECT category, count(*) AS n, round(sum(amount), 2) AS total
+        FROM expenses
+        GROUP BY category
+        ORDER BY total DESC
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ## A Row It Refuses
+
+    The cells below each try to insert a row that breaks a constraint.
+    Every `try` block is expected to fail — the `except` prints the error
+    so we can confirm the constraint is working.
+    """)
+    return
+
+
+@app.cell
+def _(database, duckdb):
+    # 1. Category value not in the allowed list
+    try:
+        with duckdb.connect(database) as _con:
+            _con.execute("""
+                INSERT INTO expenses VALUES (99999, 1, '2024-01-01', 100.00, 'consulting', 'bad row')
+            """)
+        print("ERROR: insert should have been rejected")
+    except Exception as _e:
+        print("Rejected as expected:", _e)
+    return
+
+
+@app.cell
+def _(database, duckdb):
+    # 2. hours_per_week above the 40-hour limit
+    try:
+        with duckdb.connect(database) as _con:
+            _con.execute("""
+                INSERT INTO assignments VALUES (1, 1, 'Tech Lead', 999, '2022-06-01')
+            """)
+        print("ERROR: insert should have been rejected")
+    except Exception as _e:
+        print("Rejected as expected:", _e)
+    return
+
+
+@app.cell
+def _(database, duckdb):
+    # 3. manager_id pointing to a person who does not exist
+    try:
+        with duckdb.connect(database) as _con:
+            _con.execute("""
+                INSERT INTO people VALUES (999, 'Ghost', 'Manager', 'ghost@example.com',
+                                          'Director', '2022-01-01', 9999)
+            """)
+        print("ERROR: insert should have been rejected")
+    except Exception as _e:
+        print("Rejected as expected:", _e)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ## View — Active Team
+
+    A view joins people, assignments, and projects into one table that is easy
+    to query without writing the join every time.
+    """)
+    return
+
+
+@app.cell
+def _(database, duckdb):
+    with duckdb.connect(database) as _con:
+        _con.execute("DROP VIEW IF EXISTS active_team")
+        _con.execute("""
+            CREATE VIEW active_team AS
+            SELECT
+                p.id                                        AS person_id,
+                p.first_name || ' ' || p.last_name         AS person,
+                p.title,
+                pr.id                                       AS project_id,
+                pr.name                                     AS project,
+                a.role,
+                a.hours_per_week
+            FROM assignments a
+            JOIN people   p  ON p.id  = a.person_id
+            JOIN projects pr ON pr.id = a.project_id
+            WHERE pr.status = 'active'
+        """)
+    print("View 'active_team' created")
+    return
+
+
+@app.cell
+def _(ask):
+    ask("SELECT * FROM active_team ORDER BY person, project")
+    return
+
+
 if __name__ == "__main__":
     app.run()
