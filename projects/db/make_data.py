@@ -200,6 +200,13 @@ for proj_id, team in project_teams.items():
         # 90 % of tasks are assigned; always to a team member
         if random.random() < 0.90:
             assignee: int | None = random.choice(team)
+            # Task must not be created before the assignee joined the company
+            if created < person_start[assignee]:
+                created = rand_date(
+                    person_start[assignee],
+                    min(person_start[assignee] + timedelta(days=120), TODAY - timedelta(days=15)),
+                )
+                due = created + timedelta(days=random.randint(7, 60))
         else:
             assignee = None
 
@@ -250,7 +257,11 @@ EXP_RANGE: dict[str, tuple[float, float]] = {
 expenses: list[tuple] = []
 expense_id = 1
 
+NO_EXPENSE_PROJECTS = {13, 14}   # planned projects have no expenses yet
+
 for proj_id, team in project_teams.items():
+    if proj_id in NO_EXPENSE_PROJECTS:
+        continue   # leave these projects with no expenses so Q5 returns results
     _, _, _, _, _, proj_s, _ = next(p for p in projects if p[0] == proj_id)
     n = random.randint(9, 18)   # expenses per project → 135-270 total
 
